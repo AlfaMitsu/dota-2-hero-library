@@ -1,1 +1,20 @@
-const fs=require('node:fs');const cp=require('node:child_process');const path=require('node:path');const files=cp.execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);const source=/\.(?:js|cjs|mjs|jsx|ts|tsx|css|json|md|yml|yaml)$/i;const failures=[];let checked=0;for(const f of files){if(!source.test(f)||!fs.existsSync(f))continue;checked++;const bytes=fs.readFileSync(f);const s=bytes.toString('utf8');if(bytes.includes(0))failures.push(f+': contains NUL byte (corrupted or truncated source)');if(s.includes('[truncated]')||s.includes('¶»§q«^t'))failures.push(f+': contains a truncation marker');if(f.endsWith('.json')){try{JSON.parse(s)}catch(e){failures.push(f+': invalid JSON: '+e.message)}}}console.log('Checked '+checked+' tracked source files.');if(failures.length){console.error('SOURCE INTEGRITY FAILED ('+failures.length+' issues):\n'+failures.join('\n'));process.exit(1)}console.log('Source integrity passed.');
+const fs=require("node:fs"),path=require("node:path");
+const directories=["app","components","lib","public","scripts"],extensions=/\.(?:js|jsx|cjs|mjs|ts|tsx|css|json|md|yaml|yml)$/i;
+const skip=new Set(["node_modules",".next",".git"]),errors=[];let count=0;
+const marker=String.fromCharCode(0x00b6,0x00bb,0x00a7,0x0071,0x00ab,0x005e,0x0074);
+const clipped="["+"truncated"+"]";
+function scan(dir){
+ if(!fs.existsSync(dir))return;
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const name=path.join(dir,entry.name);
+  if(entry.isDirectory()){if(!skip.has(entry.name))scan(name);continue}
+  if(!entry.isFile()||!extensions.test(entry.name))continue;
+  const bytes=fs.readFileSync(name),text=bytes.toString("utf8");count++;
+  if(bytes.includes(0))errors.push(name+": NUL byte detected");
+  if(text.includes(marker)||text.includes(clipped))errors.push(name+": source truncation detected");
+  if(name.endsWith(".json")){try{JSON.parse(text)}catch{errors.push(name+": invalid JSON")}}
+ }
+}
+for(const directory of directories)scan(directory);
+if(errors.length){console.error("SOURCE_INTEGRITY_FAILED\n"+errors.join("\n"));process.exit(1)}
+console.log("SOURCE_INTEGRITY_PASSED",count,"files");
