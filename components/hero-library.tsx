@@ -91,7 +91,7 @@ function ProfileDialog({hero,onClose,onNext,onPrev,isFavorite,onFavorite,stats,c
  return <div className="modal-backdrop" onPointerDown={e=>{if(e.target===e.currentTarget)onClose()}} role="presentation">
   <div className="hero-dialog" ref={modalRef} role="dialog" aria-modal="true" aria-label={`${hero.name} hero details`}>
    <button className="close-dialog" onClick={onClose} title="Close hero details" aria-label="Close hero details"><X size={21}/></button>
-   <div className="hero-stage"><Hero360Preview heroSlug={getKey(hero)} heroName={hero.name} fallbackSrc={portrait(hero)}/></div>
+   <div className="hero-stage"><Hero360Preview heroSlug={getKey(hero).replace(/^npc_dota_hero_/,"")} heroName={hero.name} fallbackSrc={portrait(hero)}/></div>
    <div className="hero-details">
     <div className="attr-overline">{hero.attribute.toUpperCase()} HERO</div>
     <div className="profile-name-row"><h2>{hero.name}</h2><Button size="icon" variant="ghost" onClick={onFavorite} title={isFavorite?"Remove favorite":"Add favorite"}><Star size={21} className={isFavorite?"starred":""}/></Button></div>
