@@ -36,7 +36,8 @@ export async function GET(){
   if(/damage|spell|nuke/.test(descriptions))tagSet.add("burst");
   return{name:h.name,slug,attribute:h.attribute,attackType:info.attack_type||profile.attack||"Melee",roles,tags:[...tagSet],primary:info.primary_attr||"str",portrait:"/"+h.image,abilityNames:names,baseStr:info.base_str||0,baseAgi:info.base_agi||0,baseInt:info.base_int||0};
  });
- const items=Object.entries(d).filter(([id,v])=>v?.dname&&typeof v.cost==="number"&&!id.startsWith("recipe_")&&v.img).map(([id,v])=>({id,name:v.dname,cost:v.cost,icon:v.img})).sort((x,y)=>x.cost-y.cost).slice(0,350);
+ const recommended=["tango","branches","quelling_blade","magic_stick","circlet","gauntlets","slippers","mantle","smoke_of_deceit","dust","bottle","boots","bracer","wraith_band","null_talisman","magic_wand","phase_boots","power_treads","arcane_boots","tranquil_boots","travel_boots","blink","force_staff","glimmer_cape","blade_mail","vanguard","crimson_guard","pipe","black_king_bar","manta","desolator","maelstrom","mjollnir","radiance","heart","butterfly","skadi","satanic","assault","lotus_orb","shivas_guard","guardian_greaves","mekansm","pavise","solar_crest","aether_lens","octarine_core","ultimate_scepter","aghanims_shard","diffusal_blade","nullifier","orchid","bloodthorn","refresher","monkey_king_bar","hurricane_pike","echo_sabre","harpoon","dragon_lance","mask_of_madness"];
+ const items=recommended.map(id=>({id,raw:d[id]})).filter(x=>x.raw&&typeof x.raw.cost==="number").map(({id,raw:v})=>({id,name:v.dname||id,cost:v.cost,icon:v.img||""}));
  return NextResponse.json({heroes:roster,items,source:"OpenDota dotaconstants",updatedAt:new Date().toISOString(),method:"Role and ability-tag heuristics"},{headers:{"Cache-Control":"public,s-maxage=3600,stale-while-revalidate=10800"}});
  }catch{return NextResponse.json({heroes:[],items:[],source:"OpenDota dotaconstants",method:"Data temporarily unavailable"},{headers:{"Cache-Control":"public,s-maxage=300"}})}
 }
