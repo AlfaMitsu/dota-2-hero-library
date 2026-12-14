@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search, Star, RotateCcw, X, ChevronLeft, ChevronRight, Swords, Shield, Footprints, Timer, Target, Heart, Droplets, Pause, Play } from "lucide-react";
 import heroesJson from "@/lib/heroes.json";
-import Hero360Preview from "@/components/hero-360-preview";
+import dynamic from "next/dynamic";
+const Hero360Preview=dynamic(()=>import("@/components/hero-360-preview"),{ssr:false});
 import profilesJson from "@/lib/profiles.json";
 import loreJson from "@/lib/lore.json";
 import slugsJson from "@/lib/slugs.json";
