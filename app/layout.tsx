@@ -24,6 +24,7 @@ import "../public/phase20.css";
 import "../public/phase21.css";
 import "../public/phase22.css";
 import "../public/patch742.css";
+import "../public/phase23.css";
 import type {Metadata} from "next";
 import Script from "next/script";
 export const metadata:Metadata={title:"Dota 2 Hero Library",description:"Explore Dota 2 heroes, builds, drafts, lore, interactive 360 degree models and patch history."};
