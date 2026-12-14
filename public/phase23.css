@@ -1,0 +1,23 @@
+/* Phase 23: genuine rotation controls and graceful network/model fallback. */
+.p23-viewer{height:100%;min-height:260px;position:relative;background:radial-gradient(ellipse at 50% 40%,#304758,#121d2d 70%,#091521)!important}
+.p23-viewer .hero360-canvas{touch-action:none;cursor:grab}
+.p23-viewer .hero360-canvas:active{cursor:grabbing}
+.p23-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#dceaf2;font-size:12px;background:#08152264;pointer-events:none}
+.p23-spinner{width:39px;height:39px;border-radius:50%;border:2px solid #66889b;border-top-color:#e2f5ff;animation:p23spin 1s linear infinite}
+.p23-retry{position:absolute;z-index:8;bottom:54px;left:50%;transform:translateX(-50%);border:1px solid #8dbdd6;border-radius:6px;background:#254c61;color:white;font-weight:750;font-size:12px;padding:9px 12px;cursor:pointer}
+.p23-viewer .hero360-status{z-index:6}
+.p23-studio-page{display:flex;flex-direction:column;min-height:100dvh;height:100dvh;background:#101c2b;color:#e7f3fc}
+.p23-studio-head{padding:14px 21px;background:#152536;border-bottom:1px solid #43647b}
+.p23-studio-head h1{font-size:17px;font-weight:800;margin:0 0 5px}
+.p23-studio-head p{font-size:11px;margin:0;color:#adc5d4}
+.p23-studio-page>.p23-viewer{flex:1;min-height:0}
+.p23-anim{position:absolute;bottom:61px;left:10px;right:10px;z-index:9;display:flex;align-items:end;gap:7px;flex-wrap:wrap;background:#0b1721d9;padding:10px;border:1px solid #3c6578;border-radius:6px}
+.p23-anim label{display:grid;gap:3px;font-size:10px;color:#d8eaf2}
+.p23-anim select{max-width:235px;min-width:155px;background:#173344;color:#f0f9fe;border:1px solid #5e91a8;border-radius:4px;padding:7px}
+.p23-anim button{background:#26526a;border:1px solid #82abc2;color:white;border-radius:4px;padding:8px 10px;font-size:11px;cursor:pointer}
+.p23-anim span{font-size:10px;color:#b1c7d6}
+@keyframes p23spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.p23-anim{bottom:45px;padding:6px}.p23-studio-head{padding:10px}.p23-studio-head h1{font-size:14px}.p23-studio-head p{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.p23-spinner{animation:none}}
+/* Phase 22 already provides consolidated tools; hide redundant export-only launcher. */
+body.p22-ready #p4-open{display:none!important}
