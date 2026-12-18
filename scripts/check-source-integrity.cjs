@@ -16,5 +16,27 @@ function scan(dir){
  }
 }
 for(const directory of directories)scan(directory);
+
+// Phase 24: guard the complete roster before GitHub-triggered Vercel builds.
+try {
+ const heroes=JSON.parse(fs.readFileSync(path.join("lib","heroes.json"),"utf8"));
+ if(!Array.isArray(heroes)||heroes.length!==127)errors.push("lib/heroes.json: expected exactly 127 heroes");
+ else {
+  const ids=new Set(),names=new Set(),images=new Set();
+  const types=new Set(["Strength","Agility","Intelligence","Universal"]);
+  for(const hero of heroes){
+   if(!hero||typeof hero.id!=="string"||!hero.id.trim()||
+      typeof hero.name!=="string"||!hero.name.trim()||
+      typeof hero.image!=="string"||!hero.image.trim()||
+      !types.has(hero.attribute)){
+    errors.push("lib/heroes.json: invalid hero record");continue;
+   }
+   if(ids.has(hero.id))errors.push("lib/heroes.json: duplicate id "+hero.id);
+   if(names.has(hero.name))errors.push("lib/heroes.json: duplicate hero "+hero.name);
+   if(images.has(hero.image))errors.push("lib/heroes.json: duplicate portrait "+hero.image);
+   ids.add(hero.id);names.add(hero.name);images.add(hero.image);
+  }
+ }
+} catch(e){errors.push("lib/heroes.json: roster could not be validated: "+e.message)}
 if(errors.length){console.error("SOURCE_INTEGRITY_FAILED\n"+errors.join("\n"));process.exit(1)}
 console.log("SOURCE_INTEGRITY_PASSED",count,"files");
